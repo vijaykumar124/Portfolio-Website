@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { useRef, useMemo, useState, useEffect } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment } from "@react-three/drei";
 import { EffectComposer, N8AO } from "@react-three/postprocessing";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -125,6 +125,17 @@ function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
   );
 }
 
+function ResponsiveCamera() {
+  const { camera, size } = useThree();
+  useEffect(() => {
+    const aspect = size.width / Math.max(1, size.height);
+    camera.position.z =
+      aspect < 1 ? Math.max(20, Math.min(34, 15 / aspect)) : 20;
+    camera.updateProjectionMatrix();
+  }, [camera, size.width, size.height]);
+  return null;
+}
+
 const TechStack = () => {
   const [isActive, setIsActive] = useState(false);
 
@@ -168,6 +179,7 @@ const TechStack = () => {
       <Canvas
         shadows
         dpr={[1, 1.5]}
+        style={{ touchAction: "pan-y" }}
         gl={{
           alpha: true,
           stencil: false,
@@ -179,6 +191,7 @@ const TechStack = () => {
         onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
         className="tech-canvas"
       >
+        <ResponsiveCamera />
         <ambientLight intensity={1} />
         <spotLight
           position={[20, 20, 25]}

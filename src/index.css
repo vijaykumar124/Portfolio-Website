@@ -120,7 +120,12 @@ body {
   }
 }
 @media screen and (max-width: 900px) {
+  .techstack {
+    height: 70vh;
+    min-height: 460px;
+  }
   .techstack h2 {
     font-size: 40px;
+    top: 48px;
   }
 }
