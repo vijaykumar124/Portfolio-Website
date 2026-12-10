@@ -93,7 +93,7 @@ const Scene = () => {
         <div className="character-rim"></div>
         <img
           ref={portraitRef}
-          src="/images/vijay-hero.png"
+          src="/images/vijay-hero.png?v=2"
           alt="Vijay Kumar - Shopify Developer"
           className="character-portrait"
           decoding="async"
