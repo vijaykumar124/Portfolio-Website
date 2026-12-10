@@ -9,41 +9,49 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const Work = () => {
   useGSAP(() => {
-    const getTranslateX = () => {
-      const box = document.getElementsByClassName("work-box");
-      const flex = document.querySelector(".work-flex") as HTMLElement | null;
-      const container = document.querySelector(
-        ".work-container"
-      ) as HTMLElement | null;
-      if (!box.length || !flex || !container) return 0;
+    const mm = gsap.matchMedia();
 
-      const lastBox = box[box.length - 1] as HTMLElement;
-      const marginLeft = parseFloat(window.getComputedStyle(flex).marginLeft) || 0;
-      const totalWidth = marginLeft + lastBox.offsetLeft + lastBox.offsetWidth;
-      return Math.max(0, totalWidth - container.clientWidth);
-    };
+    mm.add("(min-width: 901px)", () => {
+      const getTranslateX = () => {
+        const box = document.getElementsByClassName("work-box");
+        const flex = document.querySelector(".work-flex") as HTMLElement | null;
+        const container = document.querySelector(
+          ".work-container"
+        ) as HTMLElement | null;
+        if (!box.length || !flex || !container) return 0;
 
-    const timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: ".work-section",
-        start: "top top",
-        end: () => `+=${getTranslateX()}`,
-        scrub: true,
-        pin: true,
-        pinSpacing: true,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        id: "work",
-      },
-    });
+        const lastBox = box[box.length - 1] as HTMLElement;
+        const marginLeft =
+          parseFloat(window.getComputedStyle(flex).marginLeft) || 0;
+        const totalWidth = marginLeft + lastBox.offsetLeft + lastBox.offsetWidth;
+        return Math.max(0, totalWidth - container.clientWidth);
+      };
 
-    timeline.to(".work-flex", {
-      x: () => -getTranslateX(),
-      ease: "none",
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".work-section",
+          start: "top top",
+          end: () => `+=${getTranslateX()}`,
+          scrub: true,
+          pin: true,
+          pinSpacing: true,
+          invalidateOnRefresh: true,
+          id: "work",
+        },
+      });
+
+      timeline.to(".work-flex", {
+        x: () => -getTranslateX(),
+        ease: "none",
+      });
+
+      return () => {
+        timeline.kill();
+      };
     });
 
     return () => {
-      timeline.kill();
+      mm.revert();
       ScrollTrigger.getById("work")?.kill();
     };
   }, []);

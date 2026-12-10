@@ -25,14 +25,12 @@ const Navbar = () => {
 
     const links = document.querySelectorAll(".header ul a, .header .navbar-connect");
     const onLinkClick = (e: Event) => {
-      if (window.innerWidth > 1024) {
-        const element = e.currentTarget as HTMLAnchorElement;
-        const section =
-          element.getAttribute("data-href") || element.getAttribute("href");
-        if (section && section.startsWith("#")) {
-          e.preventDefault();
-          smoother.scrollTo(section, true, "top top");
-        }
+      const element = e.currentTarget as HTMLAnchorElement;
+      const section =
+        element.getAttribute("data-href") || element.getAttribute("href");
+      if (section && section.startsWith("#")) {
+        e.preventDefault();
+        smoother?.scrollTo(section, true, "top top");
       }
     };
     links.forEach((elem) => {
