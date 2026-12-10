@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./styles/Work.css";
 import WorkImage from "./WorkImage";
 import { projects } from "../data/projects";
@@ -14,6 +14,12 @@ const Work = () => {
   const [isMobile, setIsMobile] = useState<boolean>(() =>
     typeof window !== "undefined" ? window.innerWidth <= 900 : false
   );
+  const activeIndexRef = useRef<number | null>(null);
+  const lockUntilRef = useRef<number>(0);
+
+  useEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 900px)");
@@ -76,15 +82,69 @@ const Work = () => {
       };
     });
 
+    mm.add("(max-width: 900px)", () => {
+      const updateActiveOnScroll = () => {
+        if (Date.now() < lockUntilRef.current) return;
+        const boxes = document.querySelectorAll<HTMLElement>(".work-box");
+        if (!boxes.length) return;
+
+        const focusY = window.innerHeight * 0.46;
+        let matched: number | null = null;
+
+        boxes.forEach((box, idx) => {
+          const rect = box.getBoundingClientRect();
+          if (rect.top <= focusY && rect.bottom >= focusY) {
+            matched = idx;
+          }
+        });
+
+        if (matched !== activeIndexRef.current) {
+          lockUntilRef.current = Date.now() + 450;
+          activeIndexRef.current = matched;
+          setActiveIndex(matched);
+        }
+      };
+
+      const scrollWatch = ScrollTrigger.create({
+        id: "work-mobile-watch",
+        trigger: ".work-flex",
+        start: "top 80%",
+        end: "bottom 20%",
+        onUpdate: updateActiveOnScroll,
+        onEnter: updateActiveOnScroll,
+        onEnterBack: updateActiveOnScroll,
+        onLeave: () => {
+          if (Date.now() < lockUntilRef.current) return;
+          activeIndexRef.current = null;
+          setActiveIndex(null);
+        },
+        onLeaveBack: () => {
+          if (Date.now() < lockUntilRef.current) return;
+          activeIndexRef.current = null;
+          setActiveIndex(null);
+        },
+      });
+
+      return () => {
+        scrollWatch.kill();
+      };
+    });
+
     return () => {
       mm.revert();
       ScrollTrigger.getById("work")?.kill();
+      ScrollTrigger.getById("work-mobile-watch")?.kill();
     };
   }, []);
 
   const handleCardTap = (index: number) => {
     if (!isMobile) return;
-    setActiveIndex((prev) => (prev === index ? null : index));
+    lockUntilRef.current = Date.now() + 900;
+    setActiveIndex((prev) => {
+      const next = prev === index ? null : index;
+      activeIndexRef.current = next;
+      return next;
+    });
   };
 
   return (
@@ -137,7 +197,7 @@ const Work = () => {
                   <h4>Scope & Highlights</h4>
                   <p>{project.features}</p>
                   <div className="work-mobile-hint">
-                    <span>{isOpen ? "Hide preview" : "Tap to view project"}</span>
+                    <span>{isOpen ? "Preview open" : "Preview"}</span>
                     <MdKeyboardArrowDown className="work-mobile-chevron" />
                   </div>
                 </div>
