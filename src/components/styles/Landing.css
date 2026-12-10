@@ -114,7 +114,28 @@
   left: 50%;
   z-index: 0;
   bottom: 50px;
-  pointer-events: inherit;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  perspective: 1200px;
+}
+.character-portrait {
+  position: relative;
+  z-index: 2;
+  height: auto;
+  max-height: 52vh;
+  width: auto;
+  max-width: 86vw;
+  object-fit: contain;
+  object-position: bottom center;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 28px rgba(94, 242, 133, 0.16));
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
 }
 .character-model::after {
   content: "";
@@ -301,7 +322,7 @@ h2.landing-info-h2 {
   .character-model {
     height: 100vh;
     bottom: 0;
-    z-index: 11;
+    z-index: 5;
     position: fixed;
   }
   .character-model::after,
@@ -311,7 +332,7 @@ h2.landing-info-h2 {
   .landing-intro {
     top: 50%;
     left: auto;
-    right: 66%;
+    right: 68%;
     transform: translate(0%, -50%);
   }
 
@@ -323,6 +344,11 @@ h2.landing-info-h2 {
     transform: translate(0%, -50%);
     right: auto;
     left: 66%;
+  }
+  .character-portrait {
+    height: 78%;
+    max-height: 700px;
+    max-width: min(44vw, 680px);
   }
 }
 @media screen and (min-width: 1200px) {
@@ -340,7 +366,7 @@ h2.landing-info-h2 {
     text-align: left;
     transform: translate(0%, -50%);
     right: auto;
-    left: 70%;
+    left: 68%;
   }
 }
 @media screen and (min-width: 1600px) {
@@ -355,10 +381,10 @@ h2.landing-info-h2 {
     font-size: 35px;
   }
   .landing-info h2 {
-    font-size: 65px;
-    line-height: 62px;
+    font-size: 58px;
+    line-height: 58px;
   }
   h2.landing-info-h2 {
-    font-size: 75px;
+    font-size: 68px;
   }
 }
