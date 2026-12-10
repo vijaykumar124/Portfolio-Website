@@ -41,7 +41,12 @@ export function setCharTimeline(_character?: unknown, _camera?: unknown) {
     });
 
     tl1
-      .fromTo(".character-model", { x: 0 }, { x: "-22%", duration: 1 }, 0)
+      .fromTo(
+        ".character-model",
+        { x: 0, y: 0, scale: 1, opacity: 1 },
+        { x: "-24%", y: "4%", scale: 0.94, duration: 1 },
+        0
+      )
       .to(".landing-container", { opacity: 0, duration: 0.4 }, 0)
       .to(".landing-container", { y: "40%", duration: 0.8 }, 0)
       .fromTo(".about-me", { y: "-50%" }, { y: "0%" }, 0);
@@ -52,7 +57,14 @@ export function setCharTimeline(_character?: unknown, _camera?: unknown) {
       .fromTo(
         ".character-model",
         { pointerEvents: "inherit" },
-        { pointerEvents: "none", x: "-14%", delay: 2, duration: 5 },
+        {
+          pointerEvents: "none",
+          x: "-4%",
+          y: "8%",
+          scale: 0.86,
+          delay: 2,
+          duration: 5,
+        },
         0
       )
       .fromTo(
@@ -68,14 +80,12 @@ export function setCharTimeline(_character?: unknown, _camera?: unknown) {
         0.3
       );
 
-    tl3
-      .fromTo(
-        ".character-model",
-        { y: "0%" },
-        { y: "-100%", duration: 4, ease: "none", delay: 1 },
-        0
-      )
-      .fromTo(".whatIDO", { y: 0 }, { y: "15%", duration: 2 }, 0);
+    tl3.fromTo(
+      ".character-model",
+      { y: "8%", opacity: 1 },
+      { y: "-100%", opacity: 0, duration: 2.5, ease: "none" },
+      0
+    );
   } else {
     const tM2 = gsap.timeline({
       scrollTrigger: {

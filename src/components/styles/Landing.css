@@ -346,9 +346,9 @@ h2.landing-info-h2 {
     left: 66%;
   }
   .character-portrait {
-    height: 78%;
-    max-height: 700px;
-    max-width: min(44vw, 680px);
+    height: 76%;
+    max-height: 680px;
+    max-width: min(38vw, 560px);
   }
 }
 @media screen and (min-width: 1200px) {
